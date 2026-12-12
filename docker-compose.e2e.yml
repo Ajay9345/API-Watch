@@ -1,0 +1,19 @@
+# Overlay for end-to-end tests: adds a controllable target service and lets the
+# worker reach Docker's private network ranges. Never use this in production.
+#   docker compose -f docker-compose.yml -f docker-compose.e2e.yml up -d --build
+services:
+  backend:
+    environment: &e2e-env
+      AUTH_ENABLED: "false"
+      ALLOWED_PRIVATE_CIDRS: 172.16.0.0/12,192.168.0.0/16,10.0.0.0/8
+      WORKER_POLL_INTERVAL: "2"
+  worker:
+    environment: *e2e-env
+  target:
+    image: node:22-alpine
+    command: ["node", "/srv/target-server.mjs"]
+    volumes:
+      - ./frontend/e2e/target-server.mjs:/srv/target-server.mjs:ro
+    ports:
+      - "127.0.0.1:${E2E_TARGET_PORT:-4010}:4010"
+    networks: [app]
