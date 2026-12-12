@@ -1,0 +1,28 @@
+name: Bug report
+description: Something in APIWatch does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Please do not report security vulnerabilities here. See SECURITY.md."
+  - type: input
+    id: version
+    attributes: { label: APIWatch version, description: Shown under Settings → System, placeholder: "0.1.0" }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What happened?, description: Include what you expected instead. }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: Steps to reproduce }
+    validations: { required: true }
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: "Output of `docker compose logs backend worker frontend`. Remove any secrets."
+      render: text
+  - type: input
+    id: env
+    attributes: { label: Environment, placeholder: "Ubuntu 24.04, Docker 27, 2 vCPU / 2 GB" }
