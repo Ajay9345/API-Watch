@@ -37,19 +37,19 @@ ENTRYPOINT ["apiwatch-entrypoint"]
 CMD ["api"]
 
 ############################ frontend ###########################
-FROM node:22-alpine AS frontend-deps
+FROM node:25-alpine AS frontend-deps
 WORKDIR /app
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci --no-audit --no-fund
 
-FROM node:22-alpine AS frontend-build
+FROM node:25-alpine AS frontend-build
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY --from=frontend-deps /app/node_modules ./node_modules
 COPY frontend/ ./
 RUN npm run build
 
-FROM node:22-alpine AS frontend
+FROM node:25-alpine AS frontend
 LABEL org.opencontainers.image.title="APIWatch frontend" \
       org.opencontainers.image.licenses="AGPL-3.0-only" \
       org.opencontainers.image.source="https://github.com/Ajay9345/API-Watch"
