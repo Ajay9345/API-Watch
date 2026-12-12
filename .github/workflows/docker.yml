@@ -50,8 +50,21 @@ jobs:
           image-ref: apiwatch-${{ matrix.target }}:scan
           severity: CRITICAL,HIGH
           ignore-unfixed: true
-          exit-code: "1"
-          format: table
+          format: json
+          output: trivy.json
+          exit-code: "0"
+      - name: Report vulnerabilities
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          found = 0
+          for r in json.load(open("trivy.json")).get("Results", []):
+              for v in r.get("Vulnerabilities") or []:
+                  found += 1
+                  print(f"::error title={v['VulnerabilityID']}::{v['Severity']} {v['PkgName']} {v['InstalledVersion']} (fixed in {v.get('FixedVersion')}) at {v.get('PkgPath') or r['Target']}")
+          print(f"{found} fixable HIGH/CRITICAL vulnerabilities")
+          sys.exit(1 if found else 0)
+          PY
       - name: Log in to GHCR
         if: github.event_name != 'pull_request'
         uses: docker/login-action@v3
