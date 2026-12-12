@@ -4,12 +4,12 @@
 #   docker build --target frontend -t apiwatch-frontend .
 
 ############################ backend ############################
-FROM python:3.12-slim-bookworm AS backend-build
+FROM python:3.15-slim-bookworm AS backend-build
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 COPY backend/requirements.txt /tmp/requirements.txt
 RUN python -m venv /opt/venv && /opt/venv/bin/pip install --upgrade pip && /opt/venv/bin/pip install -r /tmp/requirements.txt
 
-FROM python:3.12-slim-bookworm AS backend
+FROM python:3.15-slim-bookworm AS backend
 LABEL org.opencontainers.image.title="APIWatch backend" \
       org.opencontainers.image.description="APIWatch API and monitoring worker" \
       org.opencontainers.image.licenses="AGPL-3.0-only" \
