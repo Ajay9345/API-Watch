@@ -20,6 +20,7 @@ const NAV = [
   { href: "/features", label: "Features" },
   { href: "/install", label: "Install" },
   { href: "/docs", label: "Docs" },
+  { href: "/faq", label: "FAQ" },
   { href: "/changelog", label: "Changelog" },
   { href: "/github", label: "Open source" },
 ];
@@ -98,6 +99,7 @@ export function Footer() {
             <li><Link href="/features" className="hover:text-fg">Features</Link></li>
             <li><Link href="/install" className="hover:text-fg">Install</Link></li>
             <li><Link href="/docs" className="hover:text-fg">Documentation</Link></li>
+            <li><Link href="/faq" className="hover:text-fg">FAQ</Link></li>
             <li><Link href="/changelog" className="hover:text-fg">Changelog</Link></li>
           </ul>
         </div>

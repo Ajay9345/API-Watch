@@ -1,9 +1,14 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PageIntro, Terminal } from "@/components/ui";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Install" };
+export const metadata = pageMeta({
+  title: "Install: Self-Host API Monitoring with Docker Compose",
+  description:
+    "Install APIWatch on any Linux server or VPS in minutes: clone the repository, generate secrets with one script and start it with docker compose up -d. Includes HTTPS setup with Caddy.",
+  path: "/install",
+});
 
 const REQUIREMENTS = [
   ["Server", "Any Linux VPS, home server or VM (macOS and Windows with Docker Desktop work for trying it out)"],

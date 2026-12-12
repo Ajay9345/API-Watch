@@ -32,9 +32,9 @@ export function Screenshot({ name, alt, priority }: { name: string; alt: string;
         <span className="mx-auto rounded bg-bg px-3 py-0.5 font-mono text-[11px] text-muted-fg">apiwatch.your-server.com</span>
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/screenshots/${name}-light.png`} alt={alt} className="block w-full dark:hidden" loading={priority ? "eager" : "lazy"} />
+      <img src={`/screenshots/${name}-light.png`} alt={alt} width={1440} height={900} className="block h-auto w-full dark:hidden" loading={priority ? "eager" : "lazy"} />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/screenshots/${name}-dark.png`} alt={alt} className="hidden w-full dark:block" loading={priority ? "eager" : "lazy"} />
+      <img src={`/screenshots/${name}-dark.png`} alt={alt} width={1440} height={900} className="hidden h-auto w-full dark:block" loading={priority ? "eager" : "lazy"} />
     </div>
   );
 }

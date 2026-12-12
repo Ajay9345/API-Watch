@@ -1,9 +1,14 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Check } from "lucide-react";
 import { PageIntro, Screenshot } from "@/components/ui";
 import { FEATURES } from "@/lib/features";
 
-export const metadata: Metadata = { title: "Features" };
+export const metadata = pageMeta({
+  title: "Features: API Uptime, Response Time, Incidents, SSL & Alerts",
+  description:
+    "APIWatch features: scheduled HTTP API checks, response-time monitoring, status code and keyword assertions, incident management, JSON response-change detection, SSL expiry alerts, notifications and uptime analytics, all self-hosted.",
+  path: "/features",
+});
 
 export default function FeaturesPage() {
   return (

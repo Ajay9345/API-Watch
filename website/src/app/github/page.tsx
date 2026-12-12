@@ -1,9 +1,14 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Bug, GitPullRequest, MessagesSquare, Scale, ShieldAlert, Tag } from "lucide-react";
 import { ButtonLink, PageIntro, Terminal } from "@/components/ui";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Open source" };
+export const metadata = pageMeta({
+  title: "Open Source on GitHub",
+  description:
+    "APIWatch is open source under the AGPL-3.0. Browse the code on GitHub, report issues, join discussions, contribute pull requests and download versioned Docker images.",
+  path: "/github",
+});
 
 const LINKS = [
   { icon: Bug, title: "Report a bug", text: "Something not working as documented? Open an issue with steps to reproduce.", href: site.issues },

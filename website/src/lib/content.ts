@@ -55,10 +55,25 @@ export function renderMarkdown(md: string): { html: string; title: string; headi
   return { html, title, headings };
 }
 
+/** First prose paragraph as plain text, for meta descriptions (max ~160 characters). */
+export function describe(md: string): string {
+  const para = md
+    .split(/\n\s*\n/)
+    .map((b) => b.trim())
+    .find((b) => b && !/^(#|\||```|>|-|\*|\d+\.|<)/.test(b));
+  const text = (para ?? "")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/[`*_]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  return text.length > 160 ? `${text.slice(0, 157).replace(/\s+\S*$/, "")}…` : text;
+}
+
 export function loadDoc(slug: string) {
   const doc = DOCS.find((d) => d.slug === slug);
   if (!doc) return null;
-  return { ...doc, ...renderMarkdown(fs.readFileSync(path.join(ROOT, doc.file), "utf8")) };
+  const md = fs.readFileSync(path.join(ROOT, doc.file), "utf8");
+  return { ...doc, ...renderMarkdown(md), description: describe(md), modified: fs.statSync(path.join(ROOT, doc.file)).mtime };
 }
 
 export function loadChangelog() {

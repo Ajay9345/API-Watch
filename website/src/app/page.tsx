@@ -3,10 +3,66 @@ import { ArrowRight, Check, Github } from "lucide-react";
 import { ButtonLink, Screenshot, Terminal } from "@/components/ui";
 import { FEATURES } from "@/lib/features";
 import { site } from "@/lib/site";
+import { FAQ } from "@/lib/faq";
+import { FaqList, faqLd } from "@/components/faq-list";
+import { JsonLd } from "@/components/json-ld";
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta({
+  title: "APIWatch: Open-Source Self-Hosted API Monitoring",
+  description:
+    "Free, open-source API and uptime monitoring you host yourself. Scheduled HTTP checks, response times, incidents, response-change detection, SSL expiry alerts and notifications via email, Telegram, Discord, Slack and webhooks. Docker Compose + PostgreSQL.",
+  path: "/",
+});
+
+const HOME_FAQ = FAQ.slice(0, 6);
+
+const SOFTWARE_LD = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": `${site.url}/#software`,
+  name: site.name,
+  description: site.definition,
+  url: site.url,
+  applicationCategory: "DeveloperApplication",
+  applicationSubCategory: "API monitoring",
+  operatingSystem: "Linux, macOS, Windows (Docker)",
+  softwareVersion: site.version,
+  license: "https://www.gnu.org/licenses/agpl-3.0.html",
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  downloadUrl: site.releases,
+  installUrl: `${site.url}/install`,
+  screenshot: `${site.url}/screenshots/dashboard-light.png`,
+  image: `${site.url}/og.png`,
+  featureList: [
+    "Scheduled HTTP/HTTPS API checks every 1 to 60 minutes",
+    "Response time tracking with average, min, max and p95",
+    "Incident management with automatic recovery",
+    "Response change detection for JSON APIs",
+    "SSL certificate expiry monitoring",
+    "Alerts via email, Telegram, Discord, Slack and webhooks",
+    "Uptime analytics for 24 hours, 7, 30 and 90 days",
+    "SSRF protection and encrypted credentials",
+  ],
+  publisher: { "@id": `${site.url}/#org` },
+};
+
+const SOURCE_LD = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  name: site.name,
+  codeRepository: site.repo,
+  programmingLanguage: ["Python", "TypeScript"],
+  runtimePlatform: "Docker",
+  license: "https://www.gnu.org/licenses/agpl-3.0.html",
+  targetProduct: { "@id": `${site.url}/#software` },
+};
 
 export default function Home() {
   return (
     <>
+      <JsonLd data={[SOFTWARE_LD, SOURCE_LD, faqLd(HOME_FAQ)]} />
       <section className="relative overflow-hidden border-b">
         <div
           aria-hidden
@@ -21,7 +77,7 @@ export default function Home() {
             <br />
             <span className="text-muted-fg">On your infrastructure.</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-lg text-muted-fg">{site.description}</p>
+          <p className="mt-6 max-w-2xl text-lg text-muted-fg">{site.description} A free, self-hosted alternative to hosted uptime monitoring services.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <ButtonLink href="/install">Get APIWatch <ArrowRight className="h-4 w-4" /></ButtonLink>
             <ButtonLink href={site.repo} variant="secondary"><Github className="h-4 w-4" /> View on GitHub</ButtonLink>
@@ -108,6 +164,15 @@ export default function Home() {
             </ul>
           </div>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-5 pb-20" aria-labelledby="faq">
+        <h2 id="faq" className="text-3xl font-semibold tracking-tight">Frequently asked questions</h2>
+        <p className="mt-3 text-muted-fg">Quick answers about self-hosted API monitoring with APIWatch.</p>
+        <div className="mt-8"><FaqList items={HOME_FAQ} /></div>
+        <Link href="/faq" className="mt-6 inline-flex items-center gap-1 text-sm text-brand hover:underline">
+          All questions <ArrowRight className="h-3.5 w-3.5" />
+        </Link>
       </section>
 
       <section className="mx-auto max-w-6xl px-5">

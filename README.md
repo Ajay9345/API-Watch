@@ -11,6 +11,7 @@
 </p>
 
 <p align="center">
+  <a href="https://apiwatch.ajaynextgen.com">Website</a> ·
   <a href="docs/installation.md">Install</a> ·
   <a href="docs/">Documentation</a> ·
   <a href="CHANGELOG.md">Changelog</a> ·

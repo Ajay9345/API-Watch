@@ -1,9 +1,14 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { PageIntro } from "@/components/ui";
 import { loadChangelog } from "@/lib/content";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Changelog" };
+export const metadata = pageMeta({
+  title: "Changelog",
+  description:
+    "Release history of APIWatch, the open-source self-hosted API monitoring tool: new features, fixes and upgrade notes for every version.",
+  path: "/changelog",
+});
 
 export default function ChangelogPage() {
   const { html } = loadChangelog();

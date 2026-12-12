@@ -1,9 +1,14 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PageIntro } from "@/components/ui";
 import { DOCS } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Documentation" };
+export const metadata = pageMeta({
+  title: "Documentation",
+  description:
+    "APIWatch documentation: installation, configuration and environment variables, production deployment with HTTPS, monitoring guide, notifications, security, backups, upgrades and troubleshooting.",
+  path: "/docs",
+});
 
 export default function DocsIndex() {
   const groups = [...new Set(DOCS.map((d) => d.group))];
