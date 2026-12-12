@@ -24,6 +24,10 @@ RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-reco
     && useradd --system --uid 10001 --gid apiwatch --home-dir /app --shell /usr/sbin/nologin apiwatch \
     && mkdir -p /data && chown apiwatch:apiwatch /data
 COPY --from=backend-build /opt/venv /opt/venv
+# Installers are not needed at runtime; removing them shrinks the attack surface
+# (and the vulnerability scanner's findings in their vendored dependencies).
+RUN rm -rf /usr/local/lib/python3.12/site-packages/pip* /usr/local/bin/pip* \
+      /opt/venv/lib/python3.12/site-packages/pip* /opt/venv/bin/pip*
 WORKDIR /app
 COPY backend/alembic.ini ./
 COPY backend/alembic ./alembic
@@ -54,7 +58,9 @@ LABEL org.opencontainers.image.title="APIWatch frontend" \
       org.opencontainers.image.licenses="AGPL-3.0-only" \
       org.opencontainers.image.source="https://github.com/Ajay9345/API-Watch"
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
-RUN apk upgrade --no-cache && addgroup -S -g 10001 apiwatch && adduser -S -u 10001 -G apiwatch apiwatch
+RUN apk upgrade --no-cache && addgroup -S -g 10001 apiwatch && adduser -S -u 10001 -G apiwatch apiwatch \
+ && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /opt/yarn* \
+      /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /usr/local/bin/yarn /usr/local/bin/yarnpkg
 WORKDIR /app
 COPY --from=frontend-build --chown=apiwatch:apiwatch /app/.next/standalone ./
 COPY --from=frontend-build --chown=apiwatch:apiwatch /app/.next/static ./.next/static
